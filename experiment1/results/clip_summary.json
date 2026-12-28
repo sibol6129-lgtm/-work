@@ -1,0 +1,12 @@
+{
+  "method": "CLIP prompt ensemble; top-k cosine margin",
+  "model": "openai/clip-vit-base-patch32 (local cached checkpoint)",
+  "images": 441,
+  "categories": 97,
+  "k": 50,
+  "positive_margin": 78,
+  "kth_margin": 0.08695639669895172,
+  "audit_overlap": 50,
+  "audit_label_agreement": 48,
+  "audit_reference_is_not_verified_ground_truth": true
+}

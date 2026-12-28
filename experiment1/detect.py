@@ -17,6 +17,42 @@ import numpy as np
 from experiment2.models import NeuralBackend, normalize
 
 
+class TransformersClipBackend:
+    """Direct Hugging Face CLIP; supports the original OpenAI model and local weights."""
+
+    def __init__(self, model_name, device, batch_size):
+        import torch
+        from transformers import CLIPModel, CLIPProcessor
+        self.torch = torch
+        self.batch_size = batch_size
+        self.device = ('cuda' if torch.cuda.is_available() else 'cpu') if device == 'auto' else device
+        # Store a public model identifier in result metadata rather than a local private path.
+        self.model = CLIPModel.from_pretrained(model_name).to(self.device).eval()
+        self.processor = CLIPProcessor.from_pretrained(model_name)
+        self.clip_name = getattr(self.model.config, '_name_or_path', None) or model_name
+        if Path(model_name).is_dir():
+            self.clip_name = 'openai/clip-vit-base-patch32 (local cached checkpoint)' if self.model.config.projection_dim == 512 and self.model.config.vision_config.patch_size == 32 else 'local CLIP checkpoint'
+
+    def _encode(self, items, text):
+        all_vectors = []
+        for offset in range(0, len(items), self.batch_size):
+            batch = items[offset:offset + self.batch_size]
+            kwargs = {'text': batch, 'padding': True, 'truncation': True} if text else {'images': batch}
+            inputs = self.processor(**kwargs, return_tensors='pt').to(self.device)
+            with self.torch.inference_mode():
+                output = self.model.get_text_features(**inputs) if text else self.model.get_image_features(**inputs)
+            if not isinstance(output, self.torch.Tensor):
+                output = output.pooler_output
+            all_vectors.append(output.detach().float().cpu().numpy())
+        return normalize(np.concatenate(all_vectors, axis=0))
+
+    def clip_text(self, texts):
+        return self._encode(texts, True)
+
+    def images(self, images):
+        return self._encode(images, False)
+
+
 class Dataset:
     def __init__(self, archive=None, annotations=None, images=None):
         self.outer = self.inner = None
@@ -138,12 +174,12 @@ def class_features(backend, labels):
     return normalize([features[a:b].mean(axis=0) for a, b in ranges])
 
 
-def detect(data, output, k, batch_size, device):
+def detect(data, output, k, batch_size, device, clip_model=None):
     labels = sorted({label for _, label in data.records})
     label_to_index = {label: i for i, label in enumerate(labels)}
     if len(labels) < 2 or not 0 < k <= len(data.records):
         raise ValueError("Need at least two categories and valid --top-k.")
-    backend = NeuralBackend(device, batch_size)
+    backend = TransformersClipBackend(clip_model, device, batch_size) if clip_model else NeuralBackend(device, batch_size)
     prototypes = class_features(backend, labels)
     results = []
     for start in range(0, len(data.records), batch_size):
@@ -204,6 +240,7 @@ def main():
     p.add_argument("--top-k", type=int, default=50)
     p.add_argument("--batch-size", type=int, default=16)
     p.add_argument("--device", choices=["auto", "cpu", "cuda"], default="auto")
+    p.add_argument("--clip-model", help="Optional direct transformers CLIP model ID or local checkpoint directory; default uses SentenceTransformers CLIP")
     p.add_argument("--mode", choices=["clip", "audit"], default="clip")
     args = p.parse_args()
     if args.batch_size <= 0:
@@ -214,7 +251,7 @@ def main():
         if args.mode == "audit":
             run_audit(data, args.output)
         else:
-            detect(data, args.output, args.top_k, args.batch_size, args.device)
+            detect(data, args.output, args.top_k, args.batch_size, args.device, args.clip_model)
     finally:
         data.close()
 

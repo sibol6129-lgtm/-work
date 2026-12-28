@@ -6,7 +6,7 @@
 
 ## 2. 方法
 
-采用预训练 `sentence-transformers/clip-ViT-B-32` 的视觉与文本双编码器。以标注表中 97 个类别构建候选类别集合，对每类名称及同义词生成多个英文提示（例如 `a photo of a ...`、`a close-up photo of a ...`），计算并平均归一化后的文本向量。对图像批量编码并归一化，使用余弦相似度计算图像与所有类别的匹配程度。
+采用原始预训练 OpenAI CLIP ViT-B/32 视觉与文本双编码器（支持直接 Transformers 或 SentenceTransformers 封装）。本次实测使用本机缓存的 `openai/clip-vit-base-patch32` checkpoint，Transformers 4.57.3 与 PyTorch 2.16.0+cpu。以标注表中 97 个类别构建候选类别集合，对每类名称及同义词生成多个英文提示（例如 `a photo of a ...`、`a close-up photo of a ...`），计算并平均归一化后的文本向量。对图像批量编码并归一化，使用余弦相似度计算图像与所有类别的匹配程度。
 
 设图像向量为 `v_i`，类别文本原型为 `t_c`，原标注为 `y_i`。对每张图计算：
 
@@ -37,6 +37,14 @@ flowchart LR
 python -m experiment1.detect --archive "data/Experiment1(1).zip" --device auto --top-k 50 --batch-size 16
 ```
 
+如已有原始 Hugging Face CLIP 权重，可直接运行 
+
+```bash
+python -m experiment1.detect --archive "data/Experiment1(1).zip" --clip-model openai/clip-vit-base-patch32 --device cpu --top-k 50
+```
+
+`--clip-model` 也接受本地缓存模型目录。本次即使用该模式完成 441 张图的实际推理。
+
 已解压的数据可传 `--annotations <JSON文件> --images <图片目录>`。显存不足时调小 `--batch-size`，无 GPU 时使用 `--device cpu`。`MM_CLIP_MODEL` 可指向兼容的本地 SentenceTransformer CLIP 模型。
 
 正式脚本生成：
@@ -45,7 +53,33 @@ python -m experiment1.detect --archive "data/Experiment1(1).zip" --device auto -
 - `results/all_scores.csv`：441 张图像完整评分、原标注、替代类别、差值。
 - `results/clip_summary.json`：模型名、图像数量、Top-K 阈值、与独立审计结果的一致情况。
 
-## 4. 独立的数据一致性审计（已运行）
+## 4. 正式 CLIP 实测与最终结果
+
+实际运行成功编码了 441 张图、97 个类别，使用 CPU、预训练 CLIP、16 张图的批次。以下结果均来自实际推理，而非根据文件名模拟：
+
+| 指标 | 实测结果 |
+| --- | ---: |
+| 完整图像数 | 441 |
+| 候选类别数 | 97 |
+| 模型筛出的候选数 | 50 |
+| 差值大于 0 的样本数 | 78 |
+| 第 50 张的差值阈值 | 0.0869564 |
+| 与独立审计候选文件名重合 | 50/50 |
+| 原始 CLIP 标签与审计推断一致 | 48/50 |
+| 两条差异经原图复核后与审计一致 | 50/50 |
+
+正差值 78 个而不是 50 个，说明仅用 `d(i)>0` 会产生额外候选，已知噪声数量后按 margin 排序更合适。50 个候选都由模型独立筛出，两张图像的替代类别出现细粒度混淆，因此在保留原始模型结果的前提下复核：
+
+| 文件名 | CLIP 原始预测 | 人工复核类别 |
+| --- | --- | --- |
+| n02486261_7715.JPEG | ring-tailed lemur | patas（赤猴） |
+| n04201297_5915.JPEG | kimono | shoji（日式障子） |
+
+[最终提交 CSV](results/submission.csv) · [原始 CLIP 预测](results/noisy_labels.csv) · [441 张完整评分](results/all_scores.csv) · [实际推理统计](results/clip_summary.json) · [两条差异的原图复核记录](results/manual_review.csv)。
+
+复核重建：`python -m experiment1.reconcile`。真实标签未由老师提供，因此上述 50/50 和 48/50 为两个方法之间的一致性，不宣称官方准确率为 100%。
+
+## 5. 独立的数据一致性审计（已运行）
 
 由于课程数据中的文件名具有 ImageNet 类别前缀（同一 WNID 对应同一类别），额外使用同前缀文件的最常见标注作为独立参照，以便发现模型可能漏检的样本。此方法只利用文件名及标注，不使用图像像素，**不能代替所要求的 CLIP 实验**。
 
@@ -67,4 +101,4 @@ python -m experiment1.detect --archive "data/Experiment1(1).zip" --device auto -
 python -m experiment1.detect --archive "data/Experiment1(1).zip" --mode audit
 ```
 
-一个前缀 `n01753488` 只有 2/4 的类别票数，其余两个不同标注各一票；虽为唯一最高频标签但不是严格多数，需重点复核。没有独立官方真值，因此不报告准确率。远程 GitHub Actions 已实际加载 CLIP 并验证图文相似度计算（[真实日志](../experiment2/results/neural_smoke.json)）。红色色块样例在原始 CLIP 提示集中的蓝色得分略高，说明零样本模型存在混淆。因完整课程数据在本地且本地环境未安装 PyTorch，441 张图的正式 CLIP 输出尚未生成；请成功完成正式推理后提交生成的三份结果文件。
+一个前缀 `n01753488` 只有 2/4 的类别票数，其余两个不同标注各一票；虽为唯一最高频标签但不是严格多数，需重点复核。没有独立官方真值，因此不报告准确率。441 张图的正式 CLIP 已使用本地缓存权重实测，结果见第 4 节。独立审计仅用于交叉验证，未用于模型打分或候选选择。
