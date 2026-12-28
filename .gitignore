@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.venv/
+.local_index/
+.pytest_cache/
+data/
+*.zip
+*.sqlite3*
+*.pt
+*.pth
+*.safetensors
+*.env
+.env
+experiment2/demo_data/

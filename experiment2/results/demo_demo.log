@@ -1,0 +1,273 @@
+$ python main.py --backend demo --db <DEMO_DIR>\index.sqlite3 index_papers <DEMO_DIR>\papers
+
+OFFLINE DEMO: hashed words / RGB only; no neural inference.
+
+{
+  "indexed": 3,
+  "unchanged": 0,
+  "failed": 0
+}
+
+$ python main.py --backend demo --db <DEMO_DIR>\index.sqlite3 index_papers <DEMO_DIR>\papers
+
+OFFLINE DEMO: hashed words / RGB only; no neural inference.
+
+{
+  "indexed": 0,
+  "unchanged": 3,
+  "failed": 0
+}
+
+$ python main.py --backend demo --db <DEMO_DIR>\index.sqlite3 search_paper transformer attention language model --top-k 2
+
+OFFLINE DEMO: hashed words / RGB only; no neural inference.
+
+[
+  {
+    "path": "<DEMO_DIR>\\papers\\paper_b.pdf",
+    "page": 2,
+    "snippet": "Language processing | Language processing Transformer transformer transformer attention language model text NLP. Self attention combines token representations using query key and value.",
+    "score": 0.729996383190155
+  },
+  {
+    "path": "<DEMO_DIR>\\papers\\paper_a.pdf",
+    "page": 1,
+    "snippet": "Visual recognition | Visual recognition Computer vision image classification object detection segmentation. Visual recognition uses convolutional models for detection and segmentation.",
+    "score": 0.0
+  }
+]
+
+$ python main.py --backend demo --db <DEMO_DIR>\index.sqlite3 search_paper transformer attention --top-k 1 --files-only
+
+OFFLINE DEMO: hashed words / RGB only; no neural inference.
+
+[
+  "<DEMO_DIR>\\papers\\paper_b.pdf"
+]
+
+$ python main.py --backend demo --db <DEMO_DIR>\index.sqlite3 index_images <DEMO_DIR>\images
+
+OFFLINE DEMO: hashed words / RGB only; no neural inference.
+
+{
+  "indexed": 3,
+  "unchanged": 0,
+  "failed": 0
+}
+
+$ python main.py --backend demo --db <DEMO_DIR>\index.sqlite3 search_image red square --top-k 3
+
+OFFLINE DEMO: hashed words / RGB only; no neural inference.
+
+[
+  {
+    "path": "<DEMO_DIR>\\images\\sample_1.png",
+    "page": null,
+    "snippet": "",
+    "score": 0.9854865670204163
+  },
+  {
+    "path": "<DEMO_DIR>\\images\\sample_3.png",
+    "page": null,
+    "snippet": "",
+    "score": 0.12418165057897568
+  },
+  {
+    "path": "<DEMO_DIR>\\images\\sample_2.png",
+    "page": null,
+    "snippet": "",
+    "score": 0.09888491034507751
+  }
+]
+
+$ python main.py --backend demo --db <DEMO_DIR>\index.sqlite3 add_paper <DEMO_DIR>\incoming\new_paper.pdf --topics CV,NLP,RL --dry-run
+
+OFFLINE DEMO: hashed words / RGB only; no neural inference.
+
+{
+  "source": "<DEMO_DIR>\\incoming\\new_paper.pdf",
+  "topic": "CV",
+  "score": 0.5212860107421875,
+  "target": "<DEMO_DIR>\\incoming\\CV\\new_paper.pdf",
+  "dry_run": true,
+  "ranking": [
+    [
+      "CV",
+      0.5212860107421875
+    ],
+    [
+      "NLP",
+      0.0
+    ],
+    [
+      "RL",
+      0.0
+    ]
+  ]
+}
+
+$ python main.py --backend demo --db <DEMO_DIR>\index.sqlite3 add_paper <DEMO_DIR>\incoming\new_paper.pdf --topics CV,NLP,RL
+
+OFFLINE DEMO: hashed words / RGB only; no neural inference.
+
+{
+  "source": "<DEMO_DIR>\\incoming\\new_paper.pdf",
+  "topic": "CV",
+  "score": 0.5212860107421875,
+  "target": "<DEMO_DIR>\\incoming\\CV\\new_paper.pdf",
+  "dry_run": false,
+  "ranking": [
+    [
+      "CV",
+      0.5212860107421875
+    ],
+    [
+      "NLP",
+      0.0
+    ],
+    [
+      "RL",
+      0.0
+    ]
+  ]
+}
+
+$ python main.py --backend demo --db <DEMO_DIR>\index.sqlite3 add_paper <DEMO_DIR>\incoming\new_paper.pdf --topics CV,NLP,RL
+
+OFFLINE DEMO: hashed words / RGB only; no neural inference.
+
+{
+  "source": "<DEMO_DIR>\\incoming\\new_paper.pdf",
+  "topic": "CV",
+  "score": 0.5212860107421875,
+  "target": "<DEMO_DIR>\\incoming\\CV\\new_paper_1.pdf",
+  "dry_run": false,
+  "ranking": [
+    [
+      "CV",
+      0.5212860107421875
+    ],
+    [
+      "NLP",
+      0.0
+    ],
+    [
+      "RL",
+      0.0
+    ]
+  ]
+}
+
+$ python main.py --backend demo --db <DEMO_DIR>\index.sqlite3 organize_papers <DEMO_DIR>\messy --topics CV,NLP,RL
+
+OFFLINE DEMO: hashed words / RGB only; no neural inference.
+
+[
+  {
+    "source": "<DEMO_DIR>\\messy\\paper_a.pdf",
+    "topic": "CV",
+    "score": 0.5212860107421875,
+    "target": "<DEMO_DIR>\\messy\\CV\\paper_a.pdf",
+    "dry_run": false,
+    "ranking": [
+      [
+        "CV",
+        0.5212860107421875
+      ],
+      [
+        "NLP",
+        0.0
+      ],
+      [
+        "RL",
+        0.0
+      ]
+    ]
+  },
+  {
+    "source": "<DEMO_DIR>\\messy\\paper_b.pdf",
+    "topic": "NLP",
+    "score": 0.4827646017074585,
+    "target": "<DEMO_DIR>\\messy\\NLP\\paper_b.pdf",
+    "dry_run": false,
+    "ranking": [
+      [
+        "NLP",
+        0.4827646017074585
+      ],
+      [
+        "CV",
+        0.0
+      ],
+      [
+        "RL",
+        0.0
+      ]
+    ]
+  },
+  {
+    "source": "<DEMO_DIR>\\messy\\paper_c.pdf",
+    "topic": "RL",
+    "score": 0.41428396105766296,
+    "target": "<DEMO_DIR>\\messy\\RL\\paper_c.pdf",
+    "dry_run": false,
+    "ranking": [
+      [
+        "RL",
+        0.41428396105766296
+      ],
+      [
+        "CV",
+        0.0
+      ],
+      [
+        "NLP",
+        0.0
+      ]
+    ]
+  }
+]
+
+Actual reorganized PDF tree:
+CV/paper_a.pdf
+NLP/paper_b.pdf
+RL/paper_c.pdf
+
+$ python main.py --backend demo --db <DEMO_DIR>\index.sqlite3 search_paper transformer attention language model --top-k 5
+
+OFFLINE DEMO: hashed words / RGB only; no neural inference.
+
+[
+  {
+    "path": "<DEMO_DIR>\\messy\\NLP\\paper_b.pdf",
+    "page": 2,
+    "snippet": "Language processing | Language processing Transformer transformer transformer attention language model text NLP. Self attention combines token representations using query key and value.",
+    "score": 0.729996383190155
+  },
+  {
+    "path": "<DEMO_DIR>\\papers\\paper_b.pdf",
+    "page": 2,
+    "snippet": "Language processing | Language processing Transformer transformer transformer attention language model text NLP. Self attention combines token representations using query key and value.",
+    "score": 0.729996383190155
+  },
+  {
+    "path": "<DEMO_DIR>\\incoming\\CV\\new_paper.pdf",
+    "page": 1,
+    "snippet": "Visual recognition | Visual recognition Computer vision image classification object detection segmentation. Visual recognition uses convolutional models for detection and segmentation.",
+    "score": 0.0
+  },
+  {
+    "path": "<DEMO_DIR>\\incoming\\CV\\new_paper_1.pdf",
+    "page": 1,
+    "snippet": "Visual recognition | Visual recognition Computer vision image classification object detection segmentation. Visual recognition uses convolutional models for detection and segmentation.",
+    "score": 0.0
+  },
+  {
+    "path": "<DEMO_DIR>\\messy\\CV\\paper_a.pdf",
+    "page": 1,
+    "snippet": "Visual recognition | Visual recognition Computer vision image classification object detection segmentation. Visual recognition uses convolutional models for detection and segmentation.",
+    "score": 0.0
+  }
+]
+
+PASS: six required commands; page retrieval, persistence, dry-run, collision protection and post-move search.

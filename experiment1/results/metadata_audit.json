@@ -1,0 +1,19 @@
+{
+  "images": 441,
+  "annotation_classes": 97,
+  "prefix_groups": 97,
+  "distinct_plurality_labels": 97,
+  "mixed_groups": 44,
+  "inferred_noisy_count": 50,
+  "groups_without_strict_majority": [
+    {
+      "group": "n01753488",
+      "counts": {
+        "Newfoundland, Newfoundland dog": 1,
+        "Ibizan hound, Ibizan Podenco": 1,
+        "horned viper, cerastes, sand viper, horned asp, Cerastes cornutus": 2
+      }
+    }
+  ],
+  "method": "filename-prefix plurality audit; independent of image pixels"
+}

@@ -1,0 +1,10 @@
+test_audit_and_tie (test_core.CoreTests.test_audit_and_tie) ... ok
+test_chunks (test_core.CoreTests.test_chunks) ... ok
+test_safe_move_collision (test_core.CoreTests.test_safe_move_collision) ... ok
+test_store_separation_duplicates_and_stale (test_core.CoreTests.test_store_separation_duplicates_and_stale) ... ok
+test_topics (test_core.CoreTests.test_topics) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.031s
+
+OK

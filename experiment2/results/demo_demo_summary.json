@@ -1,0 +1,15 @@
+{
+  "backend": "demo",
+  "assertions": "passed",
+  "sample_papers": 3,
+  "sample_images": 3,
+  "organized_files": [
+    "CV/paper_a.pdf",
+    "NLP/paper_b.pdf",
+    "RL/paper_c.pdf"
+  ],
+  "paper_top1": "paper_b.pdf",
+  "paper_page": 2,
+  "image_top1": "sample_1.png",
+  "neural_inference": false
+}
