@@ -1,0 +1,237 @@
+{
+  "expected_papers": 50,
+  "expected_images": 128,
+  "downloaded_papers": 50,
+  "downloaded_images": 128,
+  "paper_index": {
+    "indexed": 50,
+    "unchanged": 0,
+    "failed": 0
+  },
+  "image_index": {
+    "indexed": 128,
+    "unchanged": 0,
+    "failed": 0
+  },
+  "paper_search": {
+    "vision-language alignment and contrastive learning": [
+      {
+        "filename": "2311.06242_Florence-2.pdf",
+        "page": 3,
+        "cosine_score": 0.719352126121521
+      },
+      {
+        "filename": "2103.00020_Learning_Transferable_Visual_Models_From_Natural_Language_Supervision.pdf",
+        "page": 4,
+        "cosine_score": 0.7096545100212097
+      },
+      {
+        "filename": "2201.12086_BLIP.pdf",
+        "page": 1,
+        "cosine_score": 0.6894068717956543
+      },
+      {
+        "filename": "2502.14786_SigLIP_2.pdf",
+        "page": 4,
+        "cosine_score": 0.6868413686752319
+      },
+      {
+        "filename": "2301.12597_BLIP-2.pdf",
+        "page": 6,
+        "cosine_score": 0.6634068489074707
+      }
+    ],
+    "transformer attention mechanism": [
+      {
+        "filename": "2508.10104_DINOv3.pdf",
+        "page": 53,
+        "cosine_score": 0.733134925365448
+      },
+      {
+        "filename": "2005.12872_End-to-End_Object_Detection_with_Transformers.pdf",
+        "page": 20,
+        "cosine_score": 0.7181768417358398
+      },
+      {
+        "filename": "1706.03762_Attention_Is_All_You_Need.pdf",
+        "page": 2,
+        "cosine_score": 0.6961706876754761
+      },
+      {
+        "filename": "2503.20314_Wan.pdf",
+        "page": 35,
+        "cosine_score": 0.6570978164672852
+      },
+      {
+        "filename": "2112.10752_High-Resolution_Image_Synthesis_with_Latent_Diffusion_Models.pdf",
+        "page": 25,
+        "cosine_score": 0.607191801071167
+      }
+    ],
+    "diffusion models": [
+      {
+        "filename": "2212.09748_Scalable_Diffusion_Models_with_Transformers.pdf",
+        "page": 4,
+        "cosine_score": 0.7701910734176636
+      },
+      {
+        "filename": "2210.02747_Flow_Matching_for_Generative_Modeling.pdf",
+        "page": 17,
+        "cosine_score": 0.7546337246894836
+      },
+      {
+        "filename": "2006.11239_Denoising_Diffusion_Probabilistic_Models.pdf",
+        "page": 8,
+        "cosine_score": 0.7214077711105347
+      },
+      {
+        "filename": "2209.03003_Flow_Straight_and_Fast.pdf",
+        "page": 20,
+        "cosine_score": 0.7205017805099487
+      },
+      {
+        "filename": "2112.10752_High-Resolution_Image_Synthesis_with_Latent_Diffusion_Models.pdf",
+        "page": 16,
+        "cosine_score": 0.7147256731987
+      }
+    ],
+    "多模态语义对齐": [
+      {
+        "filename": "2005.14165_Language_Models_are_Few-Shot_Learners.pdf",
+        "page": 29,
+        "cosine_score": 0.5503045916557312
+      },
+      {
+        "filename": "2004.04906_Dense_Passage_Retrieval.pdf",
+        "page": 1,
+        "cosine_score": 0.5312857627868652
+      },
+      {
+        "filename": "2511.16719_SAM_3.pdf",
+        "page": 3,
+        "cosine_score": 0.51447993516922
+      },
+      {
+        "filename": "1706.03762_Attention_Is_All_You_Need.pdf",
+        "page": 7,
+        "cosine_score": 0.510466456413269
+      },
+      {
+        "filename": "1908.10084_Sentence-BERT.pdf",
+        "page": 11,
+        "cosine_score": 0.5015856623649597
+      }
+    ]
+  },
+  "image_search": {
+    "a dog on the grass": [
+      {
+        "filename": "000000000307.jpg",
+        "page": null,
+        "cosine_score": 0.29516831040382385
+      },
+      {
+        "filename": "000000000474.jpg",
+        "page": null,
+        "cosine_score": 0.2676335573196411
+      },
+      {
+        "filename": "000000000309.jpg",
+        "page": null,
+        "cosine_score": 0.26235178112983704
+      },
+      {
+        "filename": "000000000394.jpg",
+        "page": null,
+        "cosine_score": 0.2570720314979553
+      },
+      {
+        "filename": "000000000575.jpg",
+        "page": null,
+        "cosine_score": 0.24645689129829407
+      }
+    ],
+    "a person riding a bicycle": [
+      {
+        "filename": "000000000086.jpg",
+        "page": null,
+        "cosine_score": 0.2849443852901459
+      },
+      {
+        "filename": "000000000073.jpg",
+        "page": null,
+        "cosine_score": 0.24728251993656158
+      },
+      {
+        "filename": "000000000074.jpg",
+        "page": null,
+        "cosine_score": 0.24329423904418945
+      },
+      {
+        "filename": "000000000149.jpg",
+        "page": null,
+        "cosine_score": 0.23949220776557922
+      },
+      {
+        "filename": "000000000064.jpg",
+        "page": null,
+        "cosine_score": 0.2392222285270691
+      }
+    ],
+    "一辆汽车": [
+      {
+        "filename": "000000000650.jpg",
+        "page": null,
+        "cosine_score": 0.24620425701141357
+      },
+      {
+        "filename": "000000000064.jpg",
+        "page": null,
+        "cosine_score": 0.24226994812488556
+      },
+      {
+        "filename": "000000000307.jpg",
+        "page": null,
+        "cosine_score": 0.22641237080097198
+      },
+      {
+        "filename": "000000000471.jpg",
+        "page": null,
+        "cosine_score": 0.22635804116725922
+      },
+      {
+        "filename": "000000000562.jpg",
+        "page": null,
+        "cosine_score": 0.2261572629213333
+      }
+    ],
+    "a dining table": [
+      {
+        "filename": "000000000196.jpg",
+        "page": null,
+        "cosine_score": 0.26598504185676575
+      },
+      {
+        "filename": "000000000133.jpg",
+        "page": null,
+        "cosine_score": 0.24816414713859558
+      },
+      {
+        "filename": "000000000562.jpg",
+        "page": null,
+        "cosine_score": 0.24411533772945404
+      },
+      {
+        "filename": "000000000332.jpg",
+        "page": null,
+        "cosine_score": 0.2436750829219818
+      },
+      {
+        "filename": "000000000164.jpg",
+        "page": null,
+        "cosine_score": 0.23636029660701752
+      }
+    ]
+  },
+  "note": "Actual retrieval scores, not accuracy; no relevance ground truth."
+}

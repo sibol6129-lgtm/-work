@@ -103,4 +103,42 @@ python -m experiment2.demo --backend demo
 python -m experiment2.neural_smoke
 ```
 
-之后按照第 2、3 节运行完整课程数据并保留实际输出。已在 GitHub Actions 完成小样本真实模型验证。另提供 `python -m experiment2.course_eval --data data/experiment2` 对完整课程数据进行实际检索，完整数据集下载与测试记录以实际执行输出为准；不虚构准确率或截图。建议人工核查多种语义查询：英文/中文、同义改写、具体视觉场景，并保留真实排序和误检分析。对模型设置相同的索引和查询编码器，避免不同向量空间直接比较。
+之后按照第 2、3 节运行完整课程数据并保留实际输出。已在 GitHub Actions 完成小样本真实模型验证和完整课程数据集检索（见第 5 节）；实验保留实际日志，不虚构准确率或截图。建议人工核查多种语义查询：英文/中文、同义改写、具体视觉场景，并保留真实排序和误检分析。对模型设置相同的索引和查询编码器，避免不同向量空间直接比较。
+
+## 5. 完整课程数据实测
+
+在 GitHub Actions [实际运行 #52227265470](https://github.com/sibol6129-lgtm/-work/actions/runs/52227265470) 中，成功下载课程清单的 50 篇 arXiv PDF 与 COCO128 128 张图像（下载失败 0），实际执行预训练模型语义编码、SQLite 建库和中英文查询。
+
+| 数据 | 下载数 | 成功索引数 | 失败数 |
+| --- | ---: | ---: | ---: |
+| PDF 论文 | 50 | 50 | 0 |
+| COCO128 图片 | 128 | 128 | 0 |
+
+### 论文检索（Top-1，实际模型输出）
+
+| 查询 | 文件名与页码 | 余弦相似度 |
+| --- | --- | ---: |
+| vision-language alignment and contrastive learning | 2311.06242_Florence-2.pdf（第 3 页） | 0.7194 |
+| transformer attention mechanism | 2508.10104_DINOv3.pdf（第 53 页） | 0.7331 |
+| diffusion models | 2212.09748_Scalable_Diffusion_Models_with_Transformers.pdf（第 4 页） | 0.7702 |
+| 多模态语义对齐 | 2005.14165_Language_Models_are_Few-Shot_Learners.pdf（第 29 页） | 0.5503 |
+
+### 文本检索图片（Top-1，实际模型输出）
+
+| 查询 | 文件名 | 余弦相似度 |
+| --- | --- | ---: |
+| a dog on the grass | 000000000307.jpg | 0.2952 |
+| a person riding a bicycle | 000000000086.jpg | 0.2849 |
+| 一辆汽车 | 000000000650.jpg | 0.2462 |
+| a dining table | 000000000196.jpg | 0.2660 |
+
+[完整 Top-5 输出与建库统计](results/course_eval.json) · [实际下载日志](results/course_download.log) · [GitHub Actions 原始运行](https://github.com/sibol6129-lgtm/-work/actions/runs/52227265470)
+
+结果分析：`diffusion models` 检索得到主题明确相关的 Scalable Diffusion Models with Transformers，说明语义索引保留了内容与页定位；`transformer attention mechanism` 返回 DINOv3 中的匹配细节，体现按分块检索而非仅题名匹配。较宽泛的中文“多模态语义对齐”却将 GPT-3 论文排为第一，说明跨语言或宽泛语义存在误召回，不能将余弦相似度直接当作命中率。图像查询的 Top-1 文件名及分数由模型真实计算，尚无人工逐张的查询相关性标注，不报告准确率。小样本归档测试确认分类、文件移动、索引更新、重名保护等逻辑，完整公开数据集测试聚焦论文与图像索引及查询，不擅自移动原始课程论文。
+
+复现完整测试：
+
+```bash
+python -m experiment2.download_data --output data/experiment2
+python -m experiment2.course_eval --data data/experiment2 --device auto
+```

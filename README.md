@@ -7,7 +7,7 @@
 | 作业 | 主要内容 | 入口 | 当前验证记录 |
 | --- | --- | --- | --- |
 | [作业一](experiment1/README.md) | CLIP 图文相似度与噪声标签检测 | `python -m experiment1.detect` | 441 张图像真实 CLIP 推理完成，50 张候选与独立审计名单完全一致；2 条标签经原图复核 |
-| [作业二](experiment2/README.md) | 本地论文检索、归档及文搜图 Agent | `python main.py` | 六项功能的离线端到端测试通过；真实预训练模型小样本测试通过；完整公开数据集测试待执行 |
+| [作业二](experiment2/README.md) | 本地论文检索、归档及文搜图 Agent | `python main.py` | 六项功能的离线端到端测试通过；真实预训练模型小样本测试通过，50 篇论文与 128 张图像真实建库、检索全流程通过 |
 
 ## 环境与安装
 
@@ -46,6 +46,7 @@ python -m experiment2.demo --backend demo
 - [作业一最终提交清单](experiment1/results/submission.csv)：50 条经 CLIP 筛选及差异复核的标签；[模型原始预测](experiment1/results/noisy_labels.csv)、[完整真实评分](experiment1/results/all_scores.csv)。
 - [作业一数据审计](experiment1/results/metadata_audit.json)：441 个标注、97 类、50 条候选。
 - [作业二实际离线运行日志](experiment2/results/demo_demo.log)：论文与图像建库、两个检索命令、单篇归类、批量归类均已实际执行。
+- [作业二课程数据真实结果](experiment2/results/course_eval.json)：50 篇 PDF 和 128 张图片全部成功建库，四个论文查询、四个文搜图查询，保留每次 Top-5 实际排序。[完整数据集运行记录](https://github.com/sibol6129-lgtm/-work/actions/runs/52227265470)。
 - [预训练模型真实结果](experiment2/results/neural_smoke.json)：GitHub Actions 实际运行，包括中文/英文文搜图及论文检索、CLIP 相似度计算；[运行记录](https://github.com/sibol6129-lgtm/-work/actions/runs/52226834534)。
 - [验证范围与局限](docs/verification.md)：区分真实运行证据、预训练模型程序及尚未实际验证的内容。
 
