@@ -6,8 +6,8 @@
 
 | 作业 | 主要内容 | 入口 | 当前验证记录 |
 | --- | --- | --- | --- |
-| [作业一](experiment1/README.md) | CLIP 图文相似度与噪声标签检测 | `python -m experiment1.detect` | 实际数据元信息审计：441 张图像、50 条候选；CLIP 推理待运行 |
-| [作业二](experiment2/README.md) | 本地论文检索、归档及文搜图 Agent | `python main.py` | 六项功能的离线端到端测试通过；预训练模型与完整测试集待验证 |
+| [作业一](experiment1/README.md) | CLIP 图文相似度与噪声标签检测 | `python -m experiment1.detect` | 实际数据元信息审计：441 张图像、50 条候选；CLIP 原型编码已在远程小样本验证；441 张图正式推理待运行 |
+| [作业二](experiment2/README.md) | 本地论文检索、归档及文搜图 Agent | `python main.py` | 六项功能的离线端到端测试通过；真实预训练模型小样本测试通过；完整公开数据集测试待执行 |
 
 ## 环境与安装
 
@@ -45,6 +45,7 @@ python -m experiment2.demo --backend demo
 - [单元测试实际日志](docs/unit_tests.log)：5 项测试通过。
 - [作业一数据审计](experiment1/results/metadata_audit.json)：441 个标注、97 类、50 条候选。
 - [作业二实际离线运行日志](experiment2/results/demo_demo.log)：论文与图像建库、两个检索命令、单篇归类、批量归类均已实际执行。
+- [预训练模型真实结果](experiment2/results/neural_smoke.json)：GitHub Actions 实际运行，包括中文/英文文搜图及论文检索、CLIP 相似度计算；[运行记录](https://github.com/sibol6129-lgtm/-work/actions/runs/52226834534)。
 - [验证范围与局限](docs/verification.md)：区分真实运行证据、预训练模型程序及尚未实际验证的内容。
 
 注意：作业一的 `metadata_candidates.csv` 是独立的文件名分组审计结果，不是 CLIP 输出；作业二的 demo 后端只用于功能回归测试，不代表语义检索准确率。正式模型默认后端为 `neural`，不会在加载失败时静默退化为 demo。

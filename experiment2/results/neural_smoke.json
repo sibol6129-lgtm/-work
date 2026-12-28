@@ -1,0 +1,79 @@
+{
+  "status": "passed",
+  "scope": "generated fixture smoke test, not course benchmark",
+  "text_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "image_model": "sentence-transformers/clip-ViT-B-32",
+  "image_query_model": "sentence-transformers/clip-ViT-B-32-multilingual-v1",
+  "indexed_papers": {
+    "indexed": 3,
+    "unchanged": 0,
+    "failed": 0
+  },
+  "indexed_images": {
+    "indexed": 3,
+    "unchanged": 0,
+    "failed": 0
+  },
+  "paper_search": [
+    {
+      "filename": "paper_b.pdf",
+      "score": 0.8101884126663208,
+      "page": 2
+    },
+    {
+      "filename": "paper_a.pdf",
+      "score": 0.3513954281806946,
+      "page": 1
+    },
+    {
+      "filename": "paper_c.pdf",
+      "score": 0.18478962779045105,
+      "page": 1
+    }
+  ],
+  "image_search_english": [
+    {
+      "filename": "sample_1.png",
+      "score": 0.317496120929718,
+      "page": null
+    },
+    {
+      "filename": "sample_3.png",
+      "score": 0.2646881341934204,
+      "page": null
+    },
+    {
+      "filename": "sample_2.png",
+      "score": 0.2600577771663666,
+      "page": null
+    }
+  ],
+  "image_search_chinese": [
+    {
+      "filename": "sample_1.png",
+      "score": 0.2891685962677002,
+      "page": null
+    },
+    {
+      "filename": "sample_3.png",
+      "score": 0.25295284390449524,
+      "page": null
+    },
+    {
+      "filename": "sample_2.png",
+      "score": 0.2472008615732193,
+      "page": null
+    }
+  ],
+  "clip_prompt_scores": {
+    "red square": 0.26311349868774414,
+    "blue square": 0.2804378867149353,
+    "green square": 0.26073843240737915
+  },
+  "added_topic": "CV",
+  "organized_topics": {
+    "paper_a.pdf": "CV",
+    "paper_b.pdf": "NLP",
+    "paper_c.pdf": "RL"
+  }
+}

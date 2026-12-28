@@ -67,4 +67,4 @@ python -m experiment1.detect --archive "data/Experiment1(1).zip" --device auto -
 python -m experiment1.detect --archive "data/Experiment1(1).zip" --mode audit
 ```
 
-一个前缀 `n01753488` 只有 2/4 的类别票数，其余两个不同标注各一票；虽为唯一最高频标签但不是严格多数，需重点复核。没有独立官方真值，因此不报告准确率。当前环境未安装 PyTorch、无法获取模型，正式 CLIP 输出尚未生成；请成功完成正式推理后提交生成的三份结果文件。
+一个前缀 `n01753488` 只有 2/4 的类别票数，其余两个不同标注各一票；虽为唯一最高频标签但不是严格多数，需重点复核。没有独立官方真值，因此不报告准确率。远程 GitHub Actions 已实际加载 CLIP 并验证图文相似度计算（[真实日志](../experiment2/results/neural_smoke.json)）。红色色块样例在原始 CLIP 提示集中的蓝色得分略高，说明零样本模型存在混淆。因完整课程数据在本地且本地环境未安装 PyTorch，441 张图的正式 CLIP 输出尚未生成；请成功完成正式推理后提交生成的三份结果文件。

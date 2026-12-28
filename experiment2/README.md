@@ -60,7 +60,22 @@ python main.py organize_papers data/to_sort --topics "CV,NLP,RL"
 
 SQLite 默认存放在 `.local_index/index.sqlite3`，按照后端与模型区分索引，避免不同向量空间混用；重复建库跳过未修改文件，搜索时过滤不存在的路径。扫描版 PDF 需要先 OCR。机器使用本地模型时可设置 `MM_TEXT_MODEL`、`MM_CLIP_MODEL`、`MM_CLIP_QUERY_MODEL`（需要兼容模型和相应对齐空间）。
 
-## 4. 实际离线运行记录
+## 4. 实际运行记录
+
+### 4.1 真实预训练模型小样本
+
+GitHub Actions 的 [实际运行](https://github.com/sibol6129-lgtm/-work/actions/runs/52226834534) 已成功安装 PyTorch 并下载全部三个预训练模型，执行 `python -m experiment2.neural_smoke --device cpu`。生成 3 篇 PDF、3 张几何图像，真实编码和余弦检索结果如下：
+
+| 查询或操作 | Top-1 / 结果 | 余弦相似度 |
+| --- | --- | ---: |
+| transformer attention language model | paper_b.pdf，第 2 页 | 0.8102 |
+| a red square | sample_1.png | 0.3175 |
+| 红色方块 | sample_1.png | 0.2892 |
+| 自动分类 | paper_a → CV，paper_b → NLP，paper_c → RL | — |
+
+[真实结构化输出](results/neural_smoke.json) 来自上述运行日志（并非合成数值）。该次测试不包含课程正式数据，也不构成准确率评估。
+
+### 4.2 离线回归
 
 ```bash
 python -m pip install -r requirements-offline.txt
@@ -88,4 +103,4 @@ python -m experiment2.demo --backend demo
 python -m experiment2.neural_smoke
 ```
 
-之后按照第 2、3 节运行完整课程数据并保留实际输出。工作环境目前无法安装/下载正式模型，因此 50 篇论文与 128 张图像的实测检索结果尚未生成，不能虚构准确率或截图。建议人工核查多种语义查询：英文/中文、同义改写、具体视觉场景，并保留真实排序和误检分析。对模型设置相同的索引和查询编码器，避免不同向量空间直接比较。
+之后按照第 2、3 节运行完整课程数据并保留实际输出。已在 GitHub Actions 完成小样本真实模型验证。另提供 `python -m experiment2.course_eval --data data/experiment2` 对完整课程数据进行实际检索，完整数据集下载与测试记录以实际执行输出为准；不虚构准确率或截图。建议人工核查多种语义查询：英文/中文、同义改写、具体视觉场景，并保留真实排序和误检分析。对模型设置相同的索引和查询编码器，避免不同向量空间直接比较。
